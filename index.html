@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interfaces Preview</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --border: #e2e8f0;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --primary: #0f172a;
+            --primary-hover: #1e293b;
+            --radius-lg: 24px;
+            --radius-md: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 4rem 2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 3rem 2.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: left;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: transparent;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .logo-container {
+            height: 88px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover .logo-container {
+            transform: scale(1.1) translateY(-4px);
+        }
+
+        .logo-container img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .logo-gemini { width: 88px; border-radius: 0 !important; box-shadow: none !important; }
+        .logo-claude { width: 88px; }
+        .logo-chatgpt { width: 88px; }
+        .logo-qwen { width: 88px; }
+        .logo-deepseek { width: 88px; }
+        .logo-grok { width: 88px; }
+
+        .ai-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin: 0 0 2.5rem 0;
+            color: var(--text-primary);
+            text-align: center;
+        }
+
+        .preview-btn {
+            width: 100%;
+            padding: 1rem;
+            background-color: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s ease;
+            margin-top: auto;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .preview-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--primary);
+            transform: translateY(100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: -1;
+        }
+
+        .card:hover .preview-btn {
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .card:hover .preview-btn::before {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .header h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>AI Interfaces Preview</h1>
+    </div>
+
+    <div class="grid">
+        <!-- Gemini -->
+        <div class="card">
+            <div class="logo-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/8/8a/Google_Gemini_logo.svg" alt="Gemini" class="logo-gemini">
+            </div>
+            <h2 class="ai-title">Gemini</h2>
+            <a href="gemini/" class="preview-btn">Live Preview</a>
+        </div>
+
+        <!-- Claude -->
+        <div class="card">
+            <div class="logo-container">
+                <img src="https://logowik.com/content/uploads/images/claude-ai9117.logowik.com.webp" alt="Claude" class="logo-claude">
+            </div>
+            <h2 class="ai-title">Claude</h2>
+            <a href="claude/" class="preview-btn">Live Preview</a>
+        </div>
+
+        <!-- ChatGPT -->
+        <div class="card">
+            <div class="logo-container">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSegUUBOgagwjsPQMNPDAN_3iRVThIOm3EECQ&s" alt="ChatGPT" class="logo-chatgpt">
+            </div>
+            <h2 class="ai-title">ChatGPT</h2>
+            <a href="chatgpt/" class="preview-btn">Live Preview</a>
+        </div>
+
+        <!-- Qwen -->
+        <div class="card">
+            <div class="logo-container">
+                <img src="https://avatars.githubusercontent.com/QwenLM?s=200&v=4" alt="Qwen" class="logo-qwen">
+            </div>
+            <h2 class="ai-title">Qwen</h2>
+            <a href="qwen/" class="preview-btn">Live Preview</a>
+        </div>
+
+        <!-- DeepSeek -->
+        <div class="card">
+            <div class="logo-container">
+                <img src="https://avatars.githubusercontent.com/deepseek-ai?s=200&v=4" alt="DeepSeek" class="logo-deepseek">
+            </div>
+            <h2 class="ai-title">DeepSeek</h2>
+            <a href="deepseek/" class="preview-btn">Live Preview</a>
+        </div>
+
+        <!-- Grok -->
+        <div class="card">
+            <div class="logo-container">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-L_t_bAbFgUbUg86zUjBxe03dfqyf4lssgA&s" alt="Grok" class="logo-grok">
+            </div>
+            <h2 class="ai-title">Grok</h2>
+            <a href="grok/" class="preview-btn">Live Preview</a>
+        </div>
+    </div>
+
+</body>
+</html>
